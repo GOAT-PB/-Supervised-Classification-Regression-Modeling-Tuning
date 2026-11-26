@@ -1,0 +1,73 @@
+{
+  "champion_model": "Logistic Regression",
+  "selection_rule": "Highest mean CV F1 = 1.000; 3 model(s) within 0.01 of it: Logistic Regression, Decision Tree, Random Forest. Tie-break order: higher CV ROC-AUC, then lower CV F1 std, then lower complexity. Selected: Logistic Regression.",
+  "best_hyperparameters": {
+    "C": 0.01,
+    "class_weight": null,
+    "solver": "liblinear"
+  },
+  "expected_input_features": {
+    "numerical": [
+      "tenure_months",
+      "support_tickets",
+      "monthly_spend_inr",
+      "last_login_days"
+    ],
+    "categorical": [
+      "plan_type"
+    ]
+  },
+  "excluded_columns": [
+    "customer_id"
+  ],
+  "target": "churned",
+  "target_mapping": {
+    "0": "Customer retained",
+    "1": "Customer churned"
+  },
+  "cross_validation": {
+    "folds": 3,
+    "metrics_mean": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "balanced_accuracy": 1.0
+    },
+    "metrics_std": {
+      "accuracy": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.0,
+      "balanced_accuracy": 0.0
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.75,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "roc_auc": 1.0,
+    "balanced_accuracy": 0.75
+  },
+  "dataset_size": {
+    "records": 12,
+    "train": 8,
+    "test": 4
+  },
+  "random_seed": 42,
+  "python_version": "3.12.3",
+  "scikit_learn_version": "1.9.1",
+  "xgboost_version": "3.4.1",
+  "training_date": "2026-11-26",
+  "known_limitations": [
+    "Only 12 customer records (8 train / 4 test): all metrics have very high variance.",
+    "Test-set scores on 4 customers cannot prove reliability; a single customer changes accuracy by 25 points.",
+    "Provenance of the dataset is unverified; it may be synthetic or illustrative.",
+    "plan_type separates churners from non-churners almost perfectly in this sample, so perfect scores are likely to reflect the tiny, easy sample rather than real-world performance.",
+    "Feature importance reflects association in 12 rows, not causation.",
+    "Educational proof of concept - not validated for production use or business decisions."
+  ]
+}
